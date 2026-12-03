@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lưu Đức Hiệp | Software &amp; Applied AI</title>
+  <meta
+    name="description"
+    content="Lưu Đức Hiệp — Undergraduate developer focusing on backend systems, empirical ML/NLP evaluation, HTTP load benchmarking, and offline-first Flutter applications."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='7' fill='%231e3a8a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='13' font-weight='700'%3ELDH%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#about">
+        <span class="monogram" aria-hidden="true">LDH</span>
+        <span>Lưu Đức Hiệp</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#work">Selected Work</a>
+        <a href="#approach">Approach</a>
+        <a href="https://github.com/bachiep" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <button
+          id="themeToggle"
+          class="theme-btn"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <svg id="iconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about" class="hero">
+      <p class="kicker">Undergraduate &middot; Computer Science &amp; IT &middot; Hanoi, Vietnam</p>
+      <h1>Lưu Đức Hiệp</h1>
+      <p class="hero-summary">
+        I build backend services, empirical ML/NLP evaluation pipelines, and cross-platform mobile applications using Python, Java, and Dart/Flutter. Currently exploring how machine learning and reproducible load benchmarking can measure and improve performance in networked systems.
+      </p>
+
+      <div class="topic-pills" aria-label="Technical focus areas">
+        <span class="pill">Applied ML &amp; Evaluation</span>
+        <span class="pill">Network &amp; HTTP Load Measurement</span>
+        <span class="pill">Backend Concurrency</span>
+        <span class="pill">Hybrid Retrieval (RAG)</span>
+        <span class="pill">Offline-First Flutter</span>
+      </div>
+
+      <div class="contact-strip">
+        <a href="https://github.com/bachiep" target="_blank" rel="noopener noreferrer">github.com/bachiep</a>
+        <span class="contact-sep" aria-hidden="true">&middot;</span>
+        <span class="email-obf" id="contactEmail">hhkk77441 at gmail dot com</span>
+        <button id="copyEmailBtn" class="copy-btn" type="button">Copy email</button>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-header">
+        <h2>Selected Work</h2>
+        <p class="section-subtitle">Public repositories covering empirical NLP benchmarking, hybrid retrieval, backend concurrency, and offline mobile architecture.</p>
+      </div>
+
+      <div class="work-list">
+        <article class="work-card">
+          <div class="work-top">
+            <h3 class="work-title">Vietnamese Product Review Complaint Detection</h3>
+            <span class="work-stack">Python &middot; scikit-learn &middot; PyTorch &middot; PhoBERT</span>
+          </div>
+          <p class="work-desc">
+            Locked validation-first comparison of a TF-IDF (1&ndash;2 grams) + LinearSVC baseline (<code>0.9207</code> validation Macro-F1) against 3-seed partial PhoBERT fine-tuning across Underthesea and VnCoreNLP/RDR word segmenters on 5,247 cleaned UIT-ViOCD reviews, verified with paired bootstrap CIs and 87 <code>pytest</code> checks.
+          </p>
+          <div class="work-links">
+            <a href="https://github.com/bachiep/viocd-complaint-detection-btl-research-2026" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-top">
+            <h3 class="work-title">PolicyLens &mdash; Bilingual Hybrid Document Retrieval</h3>
+            <span class="work-stack">Python 3.13 &middot; FastAPI &middot; Qdrant &middot; ONNX &middot; BM25</span>
+          </div>
+          <p class="work-desc">
+            Bilingual (VI/EN) document search and Q&amp;A service fusing 384-d quantized MiniLM-L12-v2 ONNX embeddings with code-preserving BM25 via Reciprocal Rank Fusion (raising Hit Rate@5 from <code>82.1%</code> to <code>96.4%</code> on 28 answerable queries) paired with abstention and citation-span verification.
+          </p>
+          <div class="work-links">
+            <a href="https://github.com/bachiep/policylens-rag" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-top">
+            <h3 class="work-title">SlotGuard &mdash; Async Booking API &amp; HTTP Load Benchmark</h3>
+            <span class="work-stack">Python 3.13 &middot; FastAPI &middot; Async SQLAlchemy &middot; PostgreSQL</span>
+          </div>
+          <p class="work-desc">
+            Async resource reservation API with half-open <code>[start, end)</code> locking, HMAC-SHA256 webhooks, and an <code>asyncio</code>/<code>httpx</code> load generator measuring throughput (<code>31.2 req/s</code>) and separating client-observed <code>p95</code> queuing delay (<code>1,715.5 ms</code>) from server handler <code>p95</code> (<code>778.0 ms</code>) across 60&ndash;100 concurrent requests.
+          </p>
+          <div class="work-links">
+            <a href="https://github.com/bachiep/slotguard-booking-api" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-top">
+            <h3 class="work-title">Flash-Sale Order &amp; Inventory Reservation API</h3>
+            <span class="work-stack">Java 21 &middot; Spring Boot 3.4 &middot; PostgreSQL &middot; Redis</span>
+          </div>
+          <p class="work-desc">
+            Concurrency-safe checkout API using Virtual Threads, deadlock-free lock ordering with conditional SQL updates (zero oversells under contention bursts), SHA-256 <code>Idempotency-Key</code> replay, and deterministic <code>Clock</code>-bound TTL expiry.
+          </p>
+          <div class="work-links">
+            <a href="https://github.com/bachiep/flashsale-order-inventory-api" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-top">
+            <h3 class="work-title">LedgerFlow &amp; OrderPulse &mdash; Cross-Platform Flutter Apps</h3>
+            <span class="work-stack">Dart 3 &middot; Flutter &middot; flutter_bloc &middot; Drift SQLite / Wasm</span>
+          </div>
+          <p class="work-desc">
+            Offline-first expense ledger backed by atomic SQLite outbox sync (<code>sqlite3.wasm</code> web runtime) and a real-time kitchen dispatch monitor featuring single-flight <code>401</code> token refresh queues and bounded WebSocket reconnection backoff.
+          </p>
+          <div class="work-links">
+            <a href="https://bachiep.github.io/ledgerflow-flutter/" target="_blank" rel="noopener noreferrer">LedgerFlow Web Demo &#8599;</a>
+            <a href="https://bachiep.github.io/orderpulse-flutter/" target="_blank" rel="noopener noreferrer">OrderPulse Web Demo &#8599;</a>
+            <a href="https://github.com/bachiep/ledgerflow-flutter" target="_blank" rel="noopener noreferrer">LedgerFlow Source &#8599;</a>
+            <a href="https://github.com/bachiep/orderpulse-flutter" target="_blank" rel="noopener noreferrer">OrderPulse Source &#8599;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="approach" class="section">
+      <div class="section-header">
+        <h2>Engineering &amp; Experimentation Approach</h2>
+      </div>
+      <div class="notes-grid">
+        <div class="note-item">
+          <h3>Baselines &amp; Validation Hygiene</h3>
+          <p>Lock data splits and selection metrics (Macro-F1, Hit Rate@K, bootstrap intervals) on validation splits before comparing neural models against strong linear or lexical baselines.</p>
+        </div>
+        <div class="note-item">
+          <h3>Tail-Latency Measurement</h3>
+          <p>Evaluate systems under concurrent load using p50/p95/p99 latency distributions, separating client queuing delay from server execution time.</p>
+        </div>
+        <div class="note-item">
+          <h3>Reproducible Verification</h3>
+          <p>Pair core logic with deterministic offline tests (<code>pytest</code>, JUnit 5, <code>flutter test</code>) and containerized integration smoke checks in CI.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Lưu Đức Hiệp &middot; Hanoi, Vietnam</span>
+      <span>Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("themeToggle");
+      var sun = document.getElementById("iconSun");
+      var moon = document.getElementById("iconMoon");
+
+      function syncIcons() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        sun.style.display = isDark ? "block" : "none";
+        moon.style.display = isDark ? "none" : "block";
+      }
+
+      syncIcons();
+
+      btn.addEventListener("click", function () {
+        var nextDark = root.getAttribute("data-theme") !== "dark";
+        if (nextDark) {
+          root.setAttribute("data-theme", "dark");
+        } else {
+          root.removeAttribute("data-theme");
+        }
+        syncIcons();
+        try {
+          localStorage.setItem("theme", nextDark ? "dark" : "light");
+        } catch (_) {}
+      });
+
+      var copyBtn = document.getElementById("copyEmailBtn");
+      var emailAddr = ["hhkk77441", "gmail.com"].join("@");
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(emailAddr).then(function () {
+            copyBtn.textContent = "Copied";
+            setTimeout(function () {
+              copyBtn.textContent = "Copy email";
+            }, 1800);
+          });
+        } else {
+          copyBtn.textContent = emailAddr;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
